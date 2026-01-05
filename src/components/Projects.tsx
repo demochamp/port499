@@ -47,9 +47,9 @@ const Projects = () => {
   ];
 
   return (
-    <section id="projects" ref={ref} className="py-24 bg-gradient-hero relative overflow-hidden">
-      {/* Background patterns */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+    <section id="projects" ref={ref} className="py-16 sm:py-24 bg-gradient-hero relative overflow-hidden">
+      {/* Background patterns - hidden on mobile */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none hidden sm:block">
         <motion.div
           className="absolute top-20 right-20 w-64 h-64 border border-primary/10 rounded-full"
           animate={{ rotate: 360 }}
@@ -62,12 +62,12 @@ const Projects = () => {
         />
       </div>
 
-      <div className="container mx-auto px-6 relative z-10">
+      <div className="container mx-auto px-4 sm:px-6 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          className="text-center mb-10 sm:mb-16"
         >
           <h2 className="section-title">
             My <span className="text-gradient">Projects</span>
@@ -77,7 +77,7 @@ const Projects = () => {
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
           {projects.map((project, index) => (
             <motion.div
               key={project.title}
@@ -87,16 +87,16 @@ const Projects = () => {
               whileHover={{ y: -10 }}
               className="group"
             >
-              <div className="glass-card p-6 rounded-2xl shadow-card h-full flex flex-col hover:shadow-glow transition-all duration-300 border border-transparent hover:border-primary/30">
+              <div className="glass-card p-4 sm:p-6 rounded-2xl shadow-card h-full flex flex-col hover:shadow-glow transition-all duration-300 border border-transparent hover:border-primary/30">
                 {/* Header */}
-                <div className="flex items-start justify-between mb-4">
+                <div className="flex items-start justify-between mb-3 sm:mb-4">
                   <motion.div
-                    className="p-3 rounded-xl bg-primary/10 text-primary"
+                    className="p-2.5 sm:p-3 rounded-xl bg-primary/10 text-primary"
                     whileHover={{ rotate: -10 }}
                   >
-                    <Folder className="w-6 h-6" />
+                    <Folder className="w-5 h-5 sm:w-6 sm:h-6" />
                   </motion.div>
-                  <div className="flex gap-3">
+                  <div className="flex gap-2 sm:gap-3">
                     {project.github && (
                       <motion.a
                         href={project.github}
@@ -106,7 +106,7 @@ const Projects = () => {
                         whileHover={{ y: -2 }}
                         aria-label="View on GitHub"
                       >
-                        <Github className="w-5 h-5" />
+                        <Github className="w-4 h-4 sm:w-5 sm:h-5" />
                       </motion.a>
                     )}
                     {project.live && (
@@ -118,28 +118,28 @@ const Projects = () => {
                         whileHover={{ y: -2 }}
                         aria-label="View live site"
                       >
-                        <ExternalLink className="w-5 h-5" />
+                        <ExternalLink className="w-4 h-4 sm:w-5 sm:h-5" />
                       </motion.a>
                     )}
                   </div>
                 </div>
 
                 {/* Content */}
-                <h3 className="text-xl font-bold font-display mb-2 group-hover:text-primary transition-colors">
+                <h3 className="text-lg sm:text-xl font-bold font-display mb-2 group-hover:text-primary transition-colors">
                   {project.title}
                 </h3>
-                <p className="text-muted-foreground text-sm flex-1 mb-4">
+                <p className="text-muted-foreground text-xs sm:text-sm flex-1 mb-3 sm:mb-4">
                   {project.description}
                 </p>
 
                 {/* Footer */}
                 <div className="mt-auto">
-                  <p className="text-xs text-muted-foreground mb-3">{project.date}</p>
-                  <div className="flex flex-wrap gap-2">
+                  <p className="text-xs text-muted-foreground mb-2 sm:mb-3">{project.date}</p>
+                  <div className="flex flex-wrap gap-1.5 sm:gap-2">
                     {project.technologies.map((tech) => (
                       <span
                         key={tech}
-                        className="px-2 py-1 text-xs bg-secondary text-secondary-foreground rounded"
+                        className="px-1.5 sm:px-2 py-0.5 sm:py-1 text-xs bg-secondary text-secondary-foreground rounded"
                       >
                         {tech}
                       </span>
@@ -156,17 +156,17 @@ const Projects = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6, delay: 0.8 }}
-          className="text-center mt-12"
+          className="text-center mt-8 sm:mt-12"
         >
           <motion.a
             href="https://github.com/choudharykhushi499"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-3 border-2 border-primary text-primary font-semibold rounded-full hover:bg-primary/10 transition-all duration-300"
+            className="inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 border-2 border-primary text-primary font-semibold rounded-full hover:bg-primary/10 transition-all duration-300 text-sm sm:text-base"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
           >
-            <Github className="w-5 h-5" />
+            <Github className="w-4 h-4 sm:w-5 sm:h-5" />
             View More on GitHub
           </motion.a>
         </motion.div>
