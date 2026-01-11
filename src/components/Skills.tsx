@@ -8,11 +8,11 @@ const Skills = () => {
 
   const technicalSkills = [
     { name: "HTML", level: 90 },
-    { name: "CSS", level: 85 },
-    { name: "JavaScript", level: 80 },
-    { name: "Python", level: 70 },
-    { name: "C++", level: 65 },
     { name: "Git & GitHub", level: 75 },
+    { name: "CSS", level: 60 },
+    { name: "Python", level: 50 },
+    { name: "SQL", level: 40 },
+    { name: "JavaScript", level: 30 },
   ];
 
   const softSkills = [
@@ -24,17 +24,23 @@ const Skills = () => {
     "Attention to Detail",
   ];
 
+  const database = [
+    "Mysql",
+    "MongoDB",
+    "NoSQL",
+  ];
+
   const tools = [
     { name: "VS Code", icon: "💻" },
     { name: "Git", icon: "🔧" },
     { name: "GitHub", icon: "🐙" },
     { name: "Cisco Packet Tracer", icon: "🌐" },
     { name: "Figma", icon: "🎨" },
-    { name: "Chrome DevTools", icon: "🔍" },
+    {name:"chatGPT", icon:"🤖" },
   ];
 
   return (
-    <section id="skills" ref={ref} className="py-16 sm:py-24 bg-gradient-hero relative overflow-hidden">
+    <section id="skills" ref={ref} className="py-16 sm:py-24 bg-gradient-hero relative overflow-hidden scroll-mt-24">
       {/* Background patterns */}
       <div className="absolute inset-0 opacity-5 hidden sm:block">
         <div className="absolute top-20 left-10 w-40 h-40 border border-primary rounded-full" />
@@ -93,14 +99,19 @@ const Skills = () => {
             </div>
           </motion.div>
 
-          {/* Soft Skills */}
+          {/* Soft Skills + Database */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.4 }}
           >
             <div className="glass-card p-5 sm:p-8 rounded-2xl shadow-card h-full">
-              <h3 className="text-xl sm:text-2xl font-bold font-display mb-6 sm:mb-8">Soft Skills</h3>
+
+              {/* Soft Skills */}
+              <h3 className="text-xl sm:text-2xl font-bold font-display mb-6">
+                Soft Skills
+              </h3>
+
               <div className="flex flex-wrap gap-2 sm:gap-3">
                 {softSkills.map((skill, index) => (
                   <motion.span
@@ -115,10 +126,33 @@ const Skills = () => {
                   </motion.span>
                 ))}
               </div>
+
+              {/* Divider */}
+              <div className="my-6 h-px w-full bg-white/10" />
+
+              {/* Database */}
+              <h4 className="text-lg sm:text-xl font-semibold font-display mb-4">
+                Database
+              </h4>
+
+              <div className="flex flex-wrap gap-2 sm:gap-3">
+                {database.map((skill, index) => (
+                  <motion.span
+                    key={skill}
+                    initial={{ opacity: 0, scale: 0.8 }}
+                    animate={isInView ? { opacity: 1, scale: 1 } : {}}
+                    transition={{ duration: 0.3, delay: 0.6 + index * 0.1 }}
+                    whileHover={{ scale: 1.05, y: -2 }}
+                    className="px-3 sm:px-4 py-1.5 sm:py-2 bg-primary/10 text-primary rounded-full text-xs sm:text-sm font-medium border border-primary/20 hover:border-primary/50 transition-colors cursor-default"
+                  >
+                    {skill}
+                  </motion.span>
+                ))}
+              </div>
+
             </div>
           </motion.div>
-        </div>
-
+        </div> {/* end grid */}
         {/* Tools */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -145,8 +179,9 @@ const Skills = () => {
             </div>
           </div>
         </motion.div>
-      </div>
+      </div> {/* end container */}
     </section>
+
   );
 };
 

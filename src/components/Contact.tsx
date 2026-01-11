@@ -1,8 +1,11 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef, useState } from "react";
-import { Mail, Phone, MapPin, Send, Github, Linkedin, MessageCircle } from "lucide-react";
+import { Mail, Phone, MapPin, Send, Github, Linkedin } from "lucide-react";
+import { SiTelegram } from "react-icons/si";
+import { SiWhatsapp } from "react-icons/si";
 import { toast } from "sonner";
+import emailjs from "emailjs-com";
 
 const Contact = () => {
   const ref = useRef(null);
@@ -29,25 +32,46 @@ const Contact = () => {
     {
       icon: MapPin,
       label: "Location",
-      value: "Mumbai, Maharashtra, India",
+      value: "Kandivali East, Mumbai, Maharashtra, India",
       href: "#",
     },
   ];
 
   const socialLinks = [
-    { icon: Github, href: "https://github.com/choudharykhushi499", label: "GitHub" },
+    { icon: Github, href: "https://github.com/demochamp", label: "GitHub" },
     { icon: Linkedin, href: "https://www.linkedin.com/in/khushi-choudhary-957410201", label: "LinkedIn" },
-    { icon: MessageCircle, href: "https://t.me/@khushichoudhary123", label: "Telegram" },
+    { icon: SiTelegram, href: "https://t.me/@khushichoudhary123", label: "Telegram" },
+    { icon: SiWhatsapp, href: "https://wa.me/+917506075260", label: "WhatsApp" },
   ];
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    toast.success("Message sent successfully! I'll get back to you soon.");
-    setFormData({ name: "", email: "", message: "" });
-  };
+  const handleSubmit = (e) => {
+  e.preventDefault();
+
+  emailjs
+    .send(
+      "service_x19m45c",
+      "template_6ytltoa",
+      {
+        from_name: formData.name,
+        from_email: formData.email,
+        message: formData.message,
+      },
+      "NoPV64TxmiuJoEOO1"
+    )
+    .then(
+      () => {
+        toast.success("Message sent successfully!");
+        setFormData({ name: "", email: "", message: "" });
+      },
+      () => {
+        toast.error("Failed to send message. Please try again.");
+      }
+    );
+};
+
 
   return (
-    <section id="contact" ref={ref} className="py-16 sm:py-24 relative overflow-hidden">
+    <section id="contact" ref={ref} className="py-16 sm:py-24 relative overflow-hidden scroll-mt-24">
       {/* Background decoration */}
       <div className="absolute top-0 right-0 w-48 sm:w-96 h-48 sm:h-96 bg-primary/5 rounded-full blur-3xl" />
       <div className="absolute bottom-0 left-0 w-40 sm:w-80 h-40 sm:h-80 bg-accent/5 rounded-full blur-3xl" />
@@ -77,7 +101,7 @@ const Contact = () => {
             <div className="glass-card p-5 sm:p-8 rounded-2xl shadow-card h-full">
               <h3 className="text-xl sm:text-2xl font-bold font-display mb-4 sm:mb-6">Contact Information</h3>
               <p className="text-muted-foreground mb-6 sm:mb-8 text-sm sm:text-base">
-                Feel free to get in touch with me. I'm always open to discussing new projects, 
+                Feel free to get in touch with me. I'm always open to discussing new projects,
                 creative ideas, or opportunities to be part of your vision.
               </p>
 
@@ -135,7 +159,7 @@ const Contact = () => {
           >
             <form onSubmit={handleSubmit} className="glass-card p-5 sm:p-8 rounded-2xl shadow-card">
               <h3 className="text-xl sm:text-2xl font-bold font-display mb-4 sm:mb-6">Send a Message</h3>
-              
+
               <div className="space-y-4 sm:space-y-6">
                 <div>
                   <label htmlFor="name" className="block text-xs sm:text-sm font-medium mb-1.5 sm:mb-2">

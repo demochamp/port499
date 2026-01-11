@@ -1,16 +1,18 @@
 import { motion } from "framer-motion";
 import { ChevronDown, Download, Github, Linkedin, Mail } from "lucide-react";
+import { SiWhatsapp } from "react-icons/si";
 import profileImage from "@/assets/khushi-profile.png";
 
 const Hero = () => {
   const socialLinks = [
-    { icon: Github, href: "https://github.com/choudharykhushi499", label: "GitHub" },
+    { icon: Github, href: "https://github.com/demochamp", label: "GitHub" },
     { icon: Linkedin, href: "https://www.linkedin.com/in/khushi-choudhary-957410201", label: "LinkedIn" },
     { icon: Mail, href: "mailto:choudharykhushi499@gmail.com", label: "Email" },
+    { icon: SiWhatsapp, href: "https://wa.me/+917506075260", label: "WhatsApp" },
   ];
 
   return (
-    <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-hero">
+    <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-hero scroll-mt-24">
       {/* Floating Decorative Elements */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <motion.div
@@ -62,7 +64,7 @@ const Hero = () => {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="text-lg sm:text-2xl md:text-3xl font-medium mb-4 sm:mb-6"
           >
-            Aspiring <span className="text-primary">Web Developer</span>
+            Aspiring <span className="text-primary">Full Stack Developer</span>
           </motion.h2>
           
           <motion.p
@@ -94,7 +96,7 @@ const Hero = () => {
             </motion.a>
             
             <motion.a
-              href="/Khushi_Resume.pdf"
+              href="Khushi_Choudhary_Resume.pdf"
               download
               className="px-6 sm:px-8 py-3 sm:py-4 border-2 border-primary text-primary font-semibold rounded-full flex items-center justify-center gap-2 hover:bg-primary/10 transition-all duration-300 text-sm sm:text-base"
               whileHover={{ scale: 1.05 }}

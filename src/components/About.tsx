@@ -36,7 +36,7 @@ const About = () => {
   ];
 
   return (
-    <section id="about" ref={ref} className="py-16 sm:py-24 relative overflow-hidden">
+    <section id="about" ref={ref} className="py-16 sm:py-24 relative overflow-hidden scroll-mt-24">
       {/* Background decoration */}
       <div className="absolute top-0 right-0 w-48 sm:w-96 h-48 sm:h-96 bg-primary/5 rounded-full blur-3xl" />
       <div className="absolute bottom-0 left-0 w-40 sm:w-80 h-40 sm:h-80 bg-accent/5 rounded-full blur-3xl" />
@@ -70,17 +70,13 @@ const About = () => {
                 </div>
                 <h3 className="text-xl sm:text-2xl font-bold font-display">Who am I?</h3>
               </div>
-              
+
               <p className="text-muted-foreground leading-relaxed mb-4 sm:mb-6 text-sm sm:text-base">
-                I am a dedicated BScIT student with a passion for technology and problem-solving. 
-                Currently, I am improving my skills in various areas of IT, including web development, 
-                database management, and software engineering.
+                I’m Khushi Choudhary, a passionate web developer and Information Technology undergraduate student at DSIMS, Mumbai, with a CGPA between 7.2 and 8.9. I have a strong interest in full-stack development, focusing on building responsive front-end interfaces and integrating RESTful APIs. I work with Python, C++, HTML, CSS, JavaScript, and SQL .
               </p>
-              
+
               <p className="text-muted-foreground leading-relaxed mb-4 sm:mb-6 text-sm sm:text-base">
-                I believe that a well-designed website should not only look visually appealing 
-                but also provide a smooth and enjoyable interaction for visitors. My goal is to 
-                create impactful digital experiences that make a difference.
+                Currently, I’m a Web Developer Intern at Elevate Labs (Remote), where I gain hands-on experience building real-world web applications. I enjoy working in collaborative environments, continuously learning, and taking on new challenges. Outside of development, I love spending time with my family, traveling, singing, and drawing.
               </p>
 
               <div className="flex flex-wrap gap-3 sm:gap-4">

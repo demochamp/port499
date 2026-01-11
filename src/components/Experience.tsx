@@ -38,10 +38,21 @@ const Experience = () => {
       ],
       technologies: ["HTML", "CSS", "JavaScript", "Git"],
     },
+    {
+      title: "Company Website",
+      company: "JD Sales",
+      location: "Remote",
+      period: "Dec 2025",
+      type: "completed",
+      description: [
+        "Built a responsive website for an Industrial Water Treatment Chemicals company using HTML, CSS, Bootstrap, Tailwind CSS, and JavaScript.", "The site is fully optimized for both mobile and desktop devices and is live, hosted on Hostinger.", "Implemented interactive JavaScript features to enhance usability and overall user experience.",
+      ],
+      technologies: ["HTML", "CSS", "Bootstrap", "Tailwind CSS", "JavaScript", "Git", "Github Pages", "Hostinger" ],
+    },
   ];
 
   return (
-    <section id="experience" ref={ref} className="py-16 sm:py-24 relative overflow-hidden">
+    <section id="experience" ref={ref} className="py-16 sm:py-24 relative overflow-hidden scroll-mt-24">
       {/* Background decoration */}
       <div className="absolute top-1/4 left-0 w-48 sm:w-72 h-48 sm:h-72 bg-primary/5 rounded-full blur-3xl" />
       <div className="absolute bottom-1/4 right-0 w-64 sm:w-96 h-64 sm:h-96 bg-accent/5 rounded-full blur-3xl" />
@@ -78,11 +89,10 @@ const Experience = () => {
               <div className="flex gap-4 sm:gap-6 mb-6 sm:mb-8">
                 {/* Timeline dot */}
                 <motion.div
-                  className={`relative z-10 flex-shrink-0 w-10 h-10 sm:w-12 sm:h-12 rounded-full flex items-center justify-center ${
-                    exp.type === "current" 
-                      ? "bg-gradient-primary animate-pulse-glow" 
-                      : "bg-gradient-accent"
-                  }`}
+                  className={`relative z-10 flex-shrink-0 w-10 h-10 sm:w-12 sm:h-12 rounded-full flex items-center justify-center ${exp.type === "current"
+                    ? "bg-gradient-primary animate-pulse-glow"
+                    : "bg-gradient-accent"
+                    }`}
                   whileHover={{ scale: 1.1 }}
                 >
                   <Briefcase className="w-4 h-4 sm:w-5 sm:h-5 text-white" />

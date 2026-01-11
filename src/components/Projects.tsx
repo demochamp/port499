@@ -13,41 +13,53 @@ const Projects = () => {
       description: "Built a personal portfolio site using HTML, CSS, and JavaScript with a responsive design for mobile and desktop.",
       technologies: ["HTML", "CSS", "JavaScript"],
       date: "Nov 2023",
-      github: "https://github.com/choudharykhushi499",
-      live: "https://choudharykhushi499.github.io/portfolio/",
+      github: "https://github.com/demochamp",
+      live: "https://chy-khushi-portfolio.netlify.app/",
+    },
+    {
+      title: "JD Sale Company Website",
+      description: "Built a Industrial Water Treatment Chemical company site using HTML, CSS, and JavaScript with a responsive design for mobile and desktop.",
+      technologies: ["HTML", "CSS", "JavaScript", "EmailJS"],
+      date: "Dec 2025",
+      github: "https://github.com/demochamp",
+      live: "https://jdantiscalant.com/",
     },
     {
       title: "AI Resume Builder",
       description: "Created an AI-powered resume builder tool using HTML, CSS, JavaScript, and Node.js for automated resume generation.",
       technologies: ["HTML", "CSS", "JavaScript", "Node.js", "AI"],
       date: "Jul 2025",
-      github: "https://github.com/choudharykhushi499",
+      github: "https://github.com/demochamp",
+      live: "https://demochamp.github.io/AI_Resume_Builder/",
     },
     {
       title: "Recipe App",
       description: "Developed a recipe generator app using REST APIs, delivering dynamic content with HTML, CSS, and JavaScript.",
       technologies: ["HTML", "CSS", "JavaScript", "REST API"],
       date: "Jun 2025",
-      github: "https://github.com/choudharykhushi499",
+      github: "https://github.com/demochamp",
+      live: "https://demochamp.github.io/Recipe-App/",
     },
     {
       title: "Farm Game",
       description: "Designed a farming simulation game with interactive features using HTML, CSS, and JavaScript.",
       technologies: ["HTML", "CSS", "JavaScript", "Game Dev"],
       date: "May 2025",
-      github: "https://github.com/choudharykhushi499",
+      github: "https://github.com/demochamp",
+      live: "https://demochamp.github.io/Virtual_farm_game/",
     },
     {
       title: "Amazon Website Clone",
       description: "Built a clone of the Amazon e-commerce site with product listings using HTML, CSS, and JavaScript.",
       technologies: ["HTML", "CSS", "JavaScript", "E-commerce"],
       date: "2025",
-      github: "https://github.com/choudharykhushi499",
+      github: "https://github.com/demochamp",
+      live: "https://demochamp.github.io/amazon_clone/",
     },
   ];
 
   return (
-    <section id="projects" ref={ref} className="py-16 sm:py-24 bg-gradient-hero relative overflow-hidden">
+    <section id="projects" ref={ref} className="py-16 sm:py-24 bg-gradient-hero relative overflow-hidden scroll-mt-24">
       {/* Background patterns - hidden on mobile */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none hidden sm:block">
         <motion.div
@@ -159,7 +171,7 @@ const Projects = () => {
           className="text-center mt-8 sm:mt-12"
         >
           <motion.a
-            href="https://github.com/choudharykhushi499"
+            href="https://github.com/demochamp"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 border-2 border-primary text-primary font-semibold rounded-full hover:bg-primary/10 transition-all duration-300 text-sm sm:text-base"

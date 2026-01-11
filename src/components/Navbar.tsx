@@ -20,7 +20,7 @@ const Navbar = () => {
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
-      
+
       // Update active section based on scroll position
       const sections = navLinks.map(link => link.href.slice(1));
       for (const section of sections.reverse()) {
@@ -44,9 +44,8 @@ const Navbar = () => {
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       transition={{ duration: 0.6, ease: "easeOut" }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled ? "glass-card shadow-lg" : "bg-transparent"
-      }`}
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? "glass-card shadow-lg" : "bg-transparent"
+        }`}
     >
       <nav className="container mx-auto px-6 py-4 flex items-center justify-between">
         <motion.a
@@ -88,6 +87,7 @@ const Navbar = () => {
       </nav>
 
       {/* Mobile Menu */}
+      {/* Mobile Menu */}
       <AnimatePresence>
         {isMobileMenuOpen && (
           <motion.div
@@ -97,23 +97,42 @@ const Navbar = () => {
             className="md:hidden glass-card border-t border-border"
           >
             <div className="container mx-auto px-6 py-4 flex flex-col gap-4">
-              {navLinks.map((link, index) => (
-                <motion.a
-                  key={link.name}
-                  href={link.href}
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className={`text-lg ${activeSection === link.href.slice(1) ? "text-primary" : "text-muted-foreground"}`}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: index * 0.05 }}
-                >
-                  {link.name}
-                </motion.a>
-              ))}
+              {navLinks.map((link, index) => {
+                const sectionId = link.href.replace("#", "");
+
+                return (
+                  <motion.button
+                    key={link.name}
+                    onClick={() => {
+                      setIsMobileMenuOpen(false);
+
+                      const section = document.getElementById(sectionId);
+                      if (section) {
+                        setTimeout(() => {
+                          section.scrollIntoView({
+                            behavior: "smooth",
+                            block: "start",
+                          });
+                        }, 300); // wait for menu close animation
+                      }
+                    }}
+                    className={`text-lg text-left ${activeSection === sectionId
+                        ? "text-primary"
+                        : "text-muted-foreground"
+                      }`}
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: index * 0.05 }}
+                  >
+                    {link.name}
+                  </motion.button>
+                );
+              })}
             </div>
           </motion.div>
         )}
       </AnimatePresence>
+
     </motion.header>
   );
 };
