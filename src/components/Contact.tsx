@@ -3,7 +3,6 @@ import { useInView } from "framer-motion";
 import { useRef, useState } from "react";
 import { Mail, Phone, MapPin, Send, Github, Linkedin } from "lucide-react";
 import { SiTelegram } from "react-icons/si";
-import { SiWhatsapp } from "react-icons/si";
 import { toast } from "sonner";
 import emailjs from "emailjs-com";
 
@@ -41,7 +40,6 @@ const Contact = () => {
     { icon: Github, href: "https://github.com/demochamp", label: "GitHub" },
     { icon: Linkedin, href: "https://www.linkedin.com/in/khushi-choudhary-957410201", label: "LinkedIn" },
     { icon: SiTelegram, href: "https://t.me/@khushichoudhary123", label: "Telegram" },
-    { icon: SiWhatsapp, href: "https://wa.me/+917506075260", label: "WhatsApp" },
   ];
 
   const handleSubmit = (e) => {

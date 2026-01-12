@@ -1,6 +1,5 @@
 import { motion } from "framer-motion";
 import { ChevronDown, Download, Github, Linkedin, Mail } from "lucide-react";
-import { SiWhatsapp } from "react-icons/si";
 import profileImage from "@/assets/khushi-profile.png";
 
 const Hero = () => {
@@ -8,7 +7,6 @@ const Hero = () => {
     { icon: Github, href: "https://github.com/demochamp", label: "GitHub" },
     { icon: Linkedin, href: "https://www.linkedin.com/in/khushi-choudhary-957410201", label: "LinkedIn" },
     { icon: Mail, href: "mailto:choudharykhushi499@gmail.com", label: "Email" },
-    { icon: SiWhatsapp, href: "https://wa.me/+917506075260", label: "WhatsApp" },
   ];
 
   return (
